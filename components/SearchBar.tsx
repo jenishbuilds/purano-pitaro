@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-export function SearchBar() {
+function SearchBarContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
@@ -50,13 +50,21 @@ export function SearchBar() {
           </button>
         )}
         <button
-  type="submit"
-  suppressHydrationWarning
-  className="font-fell-sc text-[10px] tracking-wide3 uppercase text-ink-3 hover:text-oxblood transition-colors pl-3 py-3"
->
-  Search
-</button>
+          type="submit"
+          suppressHydrationWarning
+          className="font-fell-sc text-[10px] tracking-wide3 uppercase text-ink-3 hover:text-oxblood transition-colors pl-3 py-3"
+        >
+          Search
+        </button>
       </div>
     </form>
+  );
+}
+
+export function SearchBar() {
+  return (
+    <Suspense fallback={<div className="w-full max-w-md mx-auto mb-8 h-12" />}>
+      <SearchBarContent />
+    </Suspense>
   );
 }
