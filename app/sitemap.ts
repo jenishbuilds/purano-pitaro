@@ -1,4 +1,7 @@
 import type { MetadataRoute } from 'next';
+
+export const dynamic = "force-static";
+
 import { getAllProducts } from '@/lib/products';
 import { categories } from '@/config/categories';
 import { site } from '@/config/site';
