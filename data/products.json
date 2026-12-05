@@ -1,0 +1,56 @@
+[
+  {
+    "id": "PP-001",
+    "slug": "antique-german-silver-bowl",
+    "name": "Antique German Silver Bowl",
+    "category": "german-silver",
+    "shortDescription": "A beautifully handcrafted German silver bowl from the early 1900s.",
+    "description": "This exquisite bowl features intricate floral engravings...",
+    "price": 4500,
+    "inStock": true,
+    "images": [
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1615486364135-1a057f7dbbda?q=80&w=1000&auto=format&fit=crop"
+    ],
+    "specs": [
+      { "label": "Material", "value": "German Silver" },
+      { "label": "Weight", "value": "350g" },
+      { "label": "Origin", "value": "India" }
+    ]
+  },
+  {
+    "id": "PP-002",
+    "slug": "brass-water-pot",
+    "name": "Vintage Brass Water Pot",
+    "category": "brass",
+    "shortDescription": "Traditional heavy brass water pot with a rich patina.",
+    "description": "A classic brass lota used in traditional Indian households...",
+    "price": 2800,
+    "inStock": true,
+    "images": [
+      "https://images.unsplash.com/photo-1596662706019-2166b21e58ce?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1605330199503-5b23c1f42d3e?q=80&w=1000&auto=format&fit=crop"
+    ],
+    "specs": [
+      { "label": "Material", "value": "Brass" },
+      { "label": "Height", "value": "8 inches" }
+    ]
+  },
+  {
+    "id": "PP-003",
+    "slug": "antique-clay-pot",
+    "name": "Rustic Antique Clay Pot",
+    "category": "antique-pots",
+    "shortDescription": "Earthy and rustic, this clay pot adds vintage charm to any space.",
+    "description": "Handcrafted by local artisans, this pot shows natural signs of aging...",
+    "price": 1500,
+    "inStock": true,
+    "images": [
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1000&auto=format&fit=crop"
+    ],
+    "specs": [
+      { "label": "Material", "value": "Clay" }
+    ]
+  }
+]

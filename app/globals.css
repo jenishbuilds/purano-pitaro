@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-paper: #E8DCC0;
+  --color-paper-2: #DBCBAA;
+  --color-paper-3: #CDBA94;
+  --color-ink: #231E14;
+  --color-ink-2: #3A3021;
+  --color-ink-3: #5C4E36;
+  --color-gold: #8A6B2E;
+  --color-gold-lt: #B89345;
+  --color-gold-dk: #5E4718;
+  --color-oxblood: #6B2A2A;
+  --color-hunter: #2E3A2A;
+  --color-navy: #1F2A3A;
+  --color-verdigris: #5E7A6B;
+
+  /* Fonts */
+  --font-fell: var(--font-fell), serif;
+  --font-fell-sc: var(--font-fell-sc), serif;
+  --font-cinzel: var(--font-cinzel), serif;
+  --font-garamond: var(--font-garamond), serif;
+  --font-hand: var(--font-hand), cursive;
+
+  /* Letter Spacing */
+  --tracking-wide3: 0.2em;
+  --tracking-wide4: 0.28em;
+  --tracking-ultra: 0.42em;
+}
+
+/* --- Global Styles --- */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background-color: #E8DCC0;
+  color: #231E14;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga", "kern", "onum", "pnum", "swsh";
+  overflow-x: hidden;
+}
+::selection { background: #6B2A2A; color: #E8DCC0; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #DBCBAA; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #B89345, #5E4718);
+  border: 3px solid #DBCBAA;
+  border-radius: 8px;
+}
+
+/* --- Custom Utility Classes --- */
+.paper {
+  background-color: #E8DCC0;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(107,42,42,0.075) 0%, transparent 8%),
+    radial-gradient(circle at 78% 15%, rgba(107,42,42,0.055) 0%, transparent 6%),
+    radial-gradient(circle at 34% 78%, rgba(139,109,56,0.07) 0%, transparent 7%),
+    radial-gradient(circle at 88% 62%, rgba(107,42,42,0.06) 0%, transparent 5%),
+    radial-gradient(circle at 6% 88%, rgba(139,109,56,0.08) 0%, transparent 9%),
+    radial-gradient(circle at 55% 40%, rgba(139,109,56,0.045) 0%, transparent 12%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(94,71,24,0.14) 100%),
+    linear-gradient(180deg, #E8DCC0 0%, #E2D5B6 100%);
+}
+.paper-deep {
+  background-color: #DBCBAA;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(107,42,42,0.07) 0%, transparent 10%),
+    radial-gradient(circle at 82% 72%, rgba(139,109,56,0.07) 0%, transparent 8%),
+    radial-gradient(ellipse at center, transparent 50%, rgba(94,71,24,0.18) 100%),
+    linear-gradient(180deg, #DBCBAA 0%, #CDBA94 100%);
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/></svg>");
+  background-size: 260px 260px;
+}
+.ink-bleed {
+  color: #1A1610;
+  text-shadow: 0.3px 0.3px 0 rgba(26,22,16,0.3), -0.2px -0.2px 0 rgba(26,22,16,0.15);
+}
+.rule-thin { height: 1px; background: rgba(94,71,24,0.35); }
+.rule-double {
+  height: 5px;
+  background-image: linear-gradient(rgba(94,71,24,0.55), rgba(94,71,24,0.55)), linear-gradient(rgba(94,71,24,0.55), rgba(94,71,24,0.55));
+  background-size: 100% 1px, 100% 1px;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
+}
+.plate {
+  position: relative;
+  padding: 10px;
+  background: #E8DCC0;
+  box-shadow: 0 0 0 1px rgba(94,71,24,0.4), inset 0 0 0 1px rgba(94,71,24,0.25), 0 20px 40px -20px rgba(35,30,20,0.35);
+}
+.plate::before {
+  content: ''; position: absolute; inset: 4px; border: 1px solid rgba(94,71,24,0.35); pointer-events: none; z-index: 2;
+}
+.plate::after {
+  content: ''; position: absolute; inset: 10px; border: 1px solid rgba(94,71,24,0.18); pointer-events: none; z-index: 2;
+}
+.engraved > img {
+  filter: sepia(0.35) saturate(0.65) contrast(1.08) brightness(0.94) hue-rotate(-8deg);
+  transition: filter 0.9s ease, transform 1.6s cubic-bezier(0.16,1,0.3,1);
+}
+.engraved:hover > img {
+  filter: sepia(0.18) saturate(0.85) contrast(1.05) brightness(0.98) hue-rotate(-4deg);
+  transform: scale(1.035);
+}
+.engraved { position: relative; overflow: hidden; }
+.engraved::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(35,30,20,0.35) 100%), linear-gradient(to top, rgba(35,30,20,0.22) 0%, transparent 35%);
+  z-index: 1;
+}
+.dropcap::first-letter {
+  font-family: 'Cinzel', serif; font-weight: 500; font-size: 4.6em; line-height: 0.82; float: left; margin: 0.1em 0.16em 0 0; color: #6B2A2A;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.55), -1px -1px 0 rgba(0,0,0,0.12);
+}
+.wax-seal {
+  display: flex; align-items: center; justify-content: center; flex-direction: column; width: 92px; height: 92px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #8B3B3B 0%, #6B2A2A 48%, #3E1616 100%);
+  box-shadow: inset 0 0 0 3px rgba(232,220,192,0.10), inset 0 3px 6px rgba(255,255,255,0.10), inset 0 -4px 8px rgba(0,0,0,0.35), 0 8px 20px rgba(35,30,20,0.5);
+  color: #E8DCC0; font-family: 'IM Fell English SC', serif; font-size: 10px; letter-spacing: 0.14em; line-height: 1.25; text-align: center; position: relative;
+}
+.wax-seal::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 1px dashed rgba(232,220,192,0.4); }
+.wax-seal::after { content: '❦'; position: absolute; bottom: 12px; font-size: 10px; color: rgba(232,220,192,0.65); font-family: serif; }
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
