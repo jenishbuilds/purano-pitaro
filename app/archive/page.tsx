@@ -1,4 +1,8 @@
+'use client';
+
+import { Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { getAllProducts } from '@/lib/products';
 import { ProductGrid } from '@/components/ProductGrid';
 import { categories } from '@/config/categories';
@@ -6,12 +10,12 @@ import { Pagination } from '@/components/Pagination';
 
 const ITEMS_PER_PAGE = 12;
 
-export default async function ArchivePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string; category?: string; q?: string }>;
-}) {
-  const { page, category, q } = await searchParams;
+function ArchiveContent() {
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page');
+  const category = searchParams.get('category');
+  const q = searchParams.get('q');
+
   const currentPage = Math.max(1, parseInt(page || '1', 10) || 1);
   const activeCategory = category || 'all';
   const searchQuery = q?.toLowerCase() || '';
@@ -45,8 +49,66 @@ export default async function ArchivePage({
   if (q) baseParams.q = q;
 
   return (
-    <main className="min-h-screen paper grain relative pb-20">
+    <section className="relative max-w-375 mx-auto px-6 lg:px-20">
+      {/* Category Filter */}
+      <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+        {categories.map((cat) => {
+          const isActive = activeCategory === cat.slug;
+          const params = new URLSearchParams();
+          if (cat.slug !== 'all') params.set('category', cat.slug);
+          if (q) params.set('q', q);
+          const qs = params.toString();
+          return (
+            <Link
+              key={cat.slug}
+              href={qs ? `/archive?${qs}` : '/archive'}
+              className={`font-fell-sc text-[11px] tracking-wide3 uppercase px-6 py-3 border transition-colors ${
+                isActive
+                  ? 'bg-ink text-paper border-ink'
+                  : 'bg-paper text-ink-2 border-ink-3/40 hover:border-oxblood hover:text-oxblood'
+              }`}
+            >
+              {cat.name}
+            </Link>
+          );
+        })}
+      </div>
 
+      {/* Count */}
+      <p className="text-center font-fell-sc text-[10px] tracking-wide3 uppercase text-ink-3 mb-12">
+        {searchQuery
+          ? `Showing ${filteredProducts.length} result${filteredProducts.length !== 1 ? 's' : ''} for "${q}" — Page ${safePage} of ${totalPages}`
+          : `Showing ${filteredProducts.length} item${filteredProducts.length !== 1 ? 's' : ''} — Page ${safePage} of ${totalPages}`}
+      </p>
+
+      {/* Grid or Empty State */}
+      {paginatedProducts.length > 0 ? (
+        <ProductGrid products={paginatedProducts} />
+      ) : (
+        <div className="text-center py-24">
+          <p className="font-fell text-2xl text-ink-2 italic">No items found in this category.</p>
+          <Link
+            href="/archive"
+            className="mt-8 inline-block font-fell-sc text-[10px] tracking-wide3 uppercase text-oxblood hover:underline"
+          >
+            View all items →
+          </Link>
+        </div>
+      )}
+
+      {/* Pagination */}
+      <Pagination
+        currentPage={safePage}
+        totalPages={totalPages}
+        baseParams={baseParams}
+      />
+    </section>
+  );
+}
+
+export default function ArchivePage() {
+  return (
+    <main className="min-h-screen paper grain relative pb-20">
       {/* Header */}
       <section className="relative pt-16 lg:pt-24 pb-12 overflow-hidden">
         <div className="relative max-w-375 mx-auto px-6 sm:px-10 lg:px-20 text-center">
@@ -61,62 +123,9 @@ export default async function ArchivePage({
         </div>
       </section>
 
-      {/* Filters + Grid */}
-      <section className="relative max-w-375 mx-auto px-6 lg:px-20">
-
-        {/* Category Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat.slug;
-            const params = new URLSearchParams();
-            if (cat.slug !== 'all') params.set('category', cat.slug);
-            if (q) params.set('q', q);
-            const qs = params.toString();
-            return (
-              <Link
-                key={cat.slug}
-                href={qs ? `/archive?${qs}` : '/archive'}
-                className={`font-fell-sc text-[11px] tracking-wide3 uppercase px-6 py-3 border transition-colors ${
-                  isActive
-                    ? 'bg-ink text-paper border-ink'
-                    : 'bg-paper text-ink-2 border-ink-3/40 hover:border-oxblood hover:text-oxblood'
-                }`}
-              >
-                {cat.name}
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Count */}
-        <p className="text-center font-fell-sc text-[10px] tracking-wide3 uppercase text-ink-3 mb-12">
-          {searchQuery
-            ? `Showing ${filteredProducts.length} result${filteredProducts.length !== 1 ? 's' : ''} for "${q}" — Page ${safePage} of ${totalPages}`
-            : `Showing ${filteredProducts.length} item${filteredProducts.length !== 1 ? 's' : ''} — Page ${safePage} of ${totalPages}`}
-        </p>
-
-        {/* Grid or Empty State */}
-        {paginatedProducts.length > 0 ? (
-          <ProductGrid products={paginatedProducts} />
-        ) : (
-          <div className="text-center py-24">
-            <p className="font-fell text-2xl text-ink-2 italic">No items found in this category.</p>
-            <Link
-              href="/archive"
-              className="mt-8 inline-block font-fell-sc text-[10px] tracking-wide3 uppercase text-oxblood hover:underline"
-            >
-              View all items →
-            </Link>
-          </div>
-        )}
-
-        {/* Pagination */}
-        <Pagination
-          currentPage={safePage}
-          totalPages={totalPages}
-          baseParams={baseParams}
-        />
-      </section>
+      <Suspense fallback={<div className="text-center py-20 font-fell italic text-ink-3">Loading archive...</div>}>
+        <ArchiveContent />
+      </Suspense>
     </main>
   );
 }
